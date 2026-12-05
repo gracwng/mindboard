@@ -1024,3 +1024,8 @@ select {
     transition: none !important;
   }
 }
+
+/* Q&A button, next to Excalidraw's Library button (reuses its styles). */
+.excalidraw .mb-qa-trigger {
+  margin-right: 0.5rem;
+}

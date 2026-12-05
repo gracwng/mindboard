@@ -12,6 +12,7 @@ import {
 } from "@excalidraw/excalidraw";
 import { withNewText } from "./textUpdates";
 import { installListEditing } from "./listEditing";
+import { insertQA, installQA } from "./qa";
 import "@excalidraw/excalidraw/index.css";
 import type {
   AppState,
@@ -54,6 +55,16 @@ interface TabCanvasProps {
 const AUTO_LINKED = "mindboardAutoLinked";
 /** Marks box labels we've left-aligned for a list, so re-centring them later sticks. */
 const LIST_ALIGNED = "mindboardListAligned";
+
+function QaIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect x="2.5" y="5" width="8" height="10" rx="2" />
+      <rect x="13.5" y="9" width="8" height="10" rx="2" />
+      <path d="M5.2 8.6a1.6 1.6 0 1 1 2.2 1.5c-.5.2-.8.6-.8 1.1M6.6 13h.01M10.5 10h3" />
+    </svg>
+  );
+}
 
 export function TabCanvas(props: TabCanvasProps) {
   const { projectId, tabId, controllerRef, onSaveStatus } = props;
@@ -212,6 +223,8 @@ export function TabCanvas(props: TabCanvasProps) {
 
   // Bullet and numbered lists while typing (see listEditing.ts).
   useEffect(() => installListEditing(() => apiRef.current), []);
+  // Q&A cards: Shift+Q, and ⌘/Ctrl+Enter to move between question and answer (see qa.ts).
+  useEffect(() => installQA(() => apiRef.current), []);
 
   // ⌘/Ctrl-click anywhere on a linked shape or text opens its link.
   const [api, setApi] = useState<ExcalidrawImperativeAPI | null>(null);
@@ -246,6 +259,18 @@ export function TabCanvas(props: TabCanvasProps) {
       onPaste={onPaste}
       name={props.exportName}
       handleKeyboardGlobally
+      renderTopRightUI={(isMobile) => (
+        <button
+          type="button"
+          className="sidebar-trigger default-sidebar-trigger mb-qa-trigger"
+          title="Add a question and answer (Shift+Q)"
+          aria-label="Add Q&A"
+          onClick={() => apiRef.current && insertQA(apiRef.current)}
+        >
+          <QaIcon />
+          {!isMobile && <div className="sidebar-trigger__label">Q&amp;A</div>}
+        </button>
+      )}
       autoFocus
     >
       {props.children}

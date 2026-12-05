@@ -12,6 +12,11 @@ adds a project dashboard, so you can keep many independent mindboards that save 
 - **Tabs** — like Google Docs tabs: each mindboard can hold several canvases. Add, rename
   (double-click), duplicate, reorder and delete them from each tab's ▾ menu (or right-click
   a tab).
+- **Q&A cards** — for learning: a question box and an answer box joined by an arrow.
+  Click **Q&A** (top right) or press **Shift+Q**: you start typing the question,
+  ⌘/Ctrl+Enter jumps to the answer, and ⌘/Ctrl+Enter again starts the next question
+  underneath. With a card selected, the next one stacks below it; with your own text or
+  shape selected, it becomes the question and an answer box is added beside it.
 - **Lists** — Docs-style bullets and numbering in any text or box label: type `- ` or `* `
   for a bullet, `1. ` to start numbering; Enter continues the list, Enter on an empty item
   ends it, Tab/Shift+Tab nest, numbers renumber themselves. ⌘⇧8 / ⌘⇧7 (Ctrl+Shift on
@@ -143,7 +148,7 @@ large, image-heavy drawings. Images are only written once, the first time they a
 `npm test` runs the sync engine unit tests (two simulated devices with separate
 IndexedDB databases and an in-memory cloud: merges, deletes, images, offline, no ping-pong).
 
-`tests/lists_e2e.py` types lists into the real editor; `tests/tabs_links_e2e.py` covers tabs and links in one browser, and `tests/tabs_sync_e2e.py`
+`tests/qa_e2e.py` covers Q&A cards; `tests/lists_e2e.py` types lists into the real editor; `tests/tabs_links_e2e.py` covers tabs and links in one browser, and `tests/tabs_sync_e2e.py`
 syncs tabs between two (same setup as the sync test below).
 
 `tests/sync_e2e.py` drives two real browsers ("laptop" and "iPad") against

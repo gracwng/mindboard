@@ -7,6 +7,7 @@ import { registerActiveEditor } from "../../lib/activeEditors";
 import { EditorHeader } from "./EditorHeader";
 import { TabCanvas, type TabCanvasController } from "./TabCanvas";
 import { TabStrip } from "./TabStrip";
+import { insertQA } from "./qa";
 import { ConfirmDialog } from "../common/ConfirmDialog";
 import { errorMessage, useToast } from "../common/toastContext";
 import { ArrowLeftIcon, PlusIcon } from "../common/icons";
@@ -394,6 +395,16 @@ export function DrawingEditor({ project }: DrawingEditorProps) {
             </MainMenu.Item>
             <MainMenu.Item icon={<PlusIcon />} onSelect={() => void handleAddTab()}>
               New tab
+            </MainMenu.Item>
+            <MainMenu.Item
+              icon={<PlusIcon />}
+              shortcut="Shift+Q"
+              onSelect={() => {
+                const api = controllerRef.current?.api();
+                if (api) setTimeout(() => insertQA(api), 0);
+              }}
+            >
+              New Q&amp;A
             </MainMenu.Item>
             <MainMenu.Separator />
             <MainMenu.DefaultItems.LoadScene />
